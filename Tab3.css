@@ -1,0 +1,266 @@
+/* ORDERS PAGE BACKGROUND */
+.orders-content {
+  --background: #dbeafe;
+  position: relative;
+}
+
+.orders-content::part(background) {
+  background: linear-gradient(
+    135deg,
+    #dbeafe,
+    #93c5fd,
+    #60a5fa,
+    #bfdbfe,
+    #dbeafe
+  );
+  background-size: 300% 300%;
+  animation: ordersWaterGradient 12s ease infinite;
+}
+
+.orders-content::part(scroll) {
+  overflow-y: auto !important;
+  overflow-x: hidden;
+  height: 100%;
+  touch-action: pan-y;
+  -webkit-overflow-scrolling: touch;
+  position: relative;
+  isolation: isolate;
+}
+
+@keyframes ordersWaterGradient {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* WATER EFFECTS */
+.orders-water-effects {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 100vh;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.orders-bubble {
+  position: absolute;
+  bottom: -100px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  animation: ordersBubbleFloat 12s infinite ease-in;
+}
+
+.orders-bubble1 {
+  width: 35px;
+  height: 35px;
+  left: 10%;
+  animation-duration: 12s;
+}
+
+.orders-bubble2 {
+  width: 55px;
+  height: 55px;
+  left: 35%;
+  animation-duration: 16s;
+  animation-delay: 2s;
+}
+
+.orders-bubble3 {
+  width: 25px;
+  height: 25px;
+  left: 65%;
+  animation-duration: 10s;
+  animation-delay: 1s;
+}
+
+.orders-bubble4 {
+  width: 45px;
+  height: 45px;
+  left: 85%;
+  animation-duration: 14s;
+  animation-delay: 3s;
+}
+
+@keyframes ordersBubbleFloat {
+  0% {
+    transform: translateY(0) scale(0.8);
+    opacity: 0;
+  }
+  20% { opacity: 0.7; }
+  100% {
+    transform: translateY(-110vh) scale(1.2);
+    opacity: 0;
+  }
+}
+
+/* WATER RIPPLES */
+.orders-water-ring {
+  position: absolute;
+  width: 150px;
+  height: 150px;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-radius: 50%;
+  animation: ordersRipple 7s infinite ease-out;
+}
+
+.orders-ring1 {
+  top: 25%;
+  left: 10%;
+}
+
+.orders-ring2 {
+  top: 65%;
+  right: 10%;
+  animation-delay: 3s;
+}
+
+@keyframes ordersRipple {
+  0% {
+    transform: scale(0.3);
+    opacity: 0;
+  }
+  50% { opacity: 0.6; }
+  100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+/* ORDERS CONTENT */
+.orders-page-content {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  min-height: max-content;
+  padding-bottom: 50px;
+}
+
+.orders-heading {
+  font-size: 22px;
+  font-weight: 700;
+  color: #2563eb;
+  margin-bottom: 20px;
+}
+
+.empty-orders {
+  text-align: center;
+  margin-top: 80px;
+  color: #64748b;
+}
+
+.empty-orders h1 {
+  font-size: 65px;
+}
+
+.empty-orders h2 {
+  color: #1e293b;
+}
+
+/* ORDER CARDS */
+.order-card {
+  margin: 14px 0 20px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 5px 18px rgba(30, 64, 175, 0.12);
+}
+
+.order-card ion-card-content {
+  padding: 16px;
+}
+
+.order-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.order-header h2 {
+  font-size: 17px;
+  font-weight: 700;
+  color: #2563eb;
+  overflow-wrap: anywhere;
+}
+
+.order-status {
+  background: #dcfce7;
+  color: #15803d;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.order-date {
+  color: #6997d6;
+  font-size: 13px;
+}
+
+.customer-details {
+  background: #f8fafc;
+  padding: 12px;
+  border-radius: 10px;
+  margin-top: 15px;
+}
+
+.customer-details h3,
+.ordered-products {
+  font-size: 17px;
+  font-weight: 700;
+  color: #2563eb;
+}
+
+.customer-details p {
+  font-size: 14px;
+  color: #475569;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.order-product {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 0;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.order-product img {
+  width: 85px;
+  height: 85px;
+  object-fit: contain;
+  background: white;
+  border-radius: 8px;
+}
+
+.order-product h3 {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.order-product p {
+  font-size: 13px;
+  color: #64748b;
+  margin: 5px 0;
+}
+
+.order-total {
+  margin-top: 18px;
+  margin-bottom: 20px;
+  padding: 14px;
+  background: #eff6ff;
+  border-radius: 10px;
+}
+
+.order-total h2 {
+  color: #2563eb;
+  font-size: 19px;
+  margin: 0;
+}

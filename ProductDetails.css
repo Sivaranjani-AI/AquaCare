@@ -1,0 +1,85 @@
+.product-details-content {
+  --background: #f5f8fc;
+}
+
+.details-image {
+  width: 100%;
+  height: 280px;
+  object-fit: contain;
+  padding: 15px;
+  background: white;
+}
+
+.details-info {
+  padding: 20px;
+}
+
+.details-category {
+  color: #64748b;
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.details-info h1 {
+  color: #2563eb;
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.details-info h2 {
+  color: #2563eb;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.details-description {
+  color: #64748b;
+  font-size: 15px;
+  line-height: 1.6;
+  margin: 15px 0 22px;
+}
+
+.details-info h3 {
+  color: #64748b;
+  font-size: 18px;
+  font-weight: 600;
+  margin-top: 20px;
+}
+
+/* Quantity controls */
+.quantity-control {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 12px 0 20px;
+}
+
+.quantity-control span {
+  color: #173b57 !important;
+  font-size: 20px;
+  font-weight: 700;
+  min-width: 25px;
+  text-align: center;
+}
+
+.quantity-control ion-button {
+  --color: #4a95cf !important;
+  --color-activated: #539dd4 !important;
+  --border-color: #3372a1;
+  --border-radius: 8px;
+  margin: 0;
+}
+
+.quantity-control ion-button::part(native) {
+  color: #67b3ee !important;
+}
+
+.details-info ion-button[expand="block"] {
+  --background: #2563eb;
+  --background-hover: #1d4ed8;
+  --border-radius: 10px;
+  font-weight: 600;
+  margin-top: 20px;
+}
